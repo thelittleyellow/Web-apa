@@ -1,0 +1,161 @@
+{
+  "timestamp": "2025-11-19T03:24:24.843047",
+  "total_tests": 12,
+  "passed_tests": 12,
+  "success_rate": 100.0,
+  "test_results": [
+    {
+      "test_name": "Root API Endpoint",
+      "endpoint": "",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_size": 44,
+      "description": "Basic API health check",
+      "response_keys": [
+        "message"
+      ]
+    },
+    {
+      "test_name": "Get All Equipment",
+      "endpoint": "equipment",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_size": 2436,
+      "description": "Fetch all laboratory equipment",
+      "response_items": 6
+    },
+    {
+      "test_name": "Get Equipment Detail",
+      "endpoint": "equipment/a0cc04a8-45cd-4d63-b327-693fe2c1c1fb",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_size": 464,
+      "description": "Fetch details for equipment: Linear Accelerator (LINAC)",
+      "response_keys": [
+        "id",
+        "name",
+        "category",
+        "description",
+        "specifications",
+        "image_url"
+      ]
+    },
+    {
+      "test_name": "Get Invalid Equipment",
+      "endpoint": "equipment/invalid-id",
+      "method": "GET",
+      "expected_status": 404,
+      "actual_status": 404,
+      "success": true,
+      "response_size": 32,
+      "description": "Test error handling for non-existent equipment",
+      "response_keys": [
+        "detail"
+      ]
+    },
+    {
+      "test_name": "Get All Publications",
+      "endpoint": "publications",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_size": 3446,
+      "description": "Fetch all research publications",
+      "response_items": 6
+    },
+    {
+      "test_name": "Filter Publications by Tag",
+      "endpoint": "publications?tag=IMRT",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_size": 652,
+      "description": "Filter publications by tag: IMRT",
+      "response_items": 1
+    },
+    {
+      "test_name": "Get All Staff",
+      "endpoint": "staff",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_size": 2370,
+      "description": "Fetch all laboratory staff members",
+      "response_items": 6
+    },
+    {
+      "test_name": "Get Lab Schedule",
+      "endpoint": "schedule",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_size": 1591,
+      "description": "Fetch laboratory usage schedule",
+      "response_items": 5
+    },
+    {
+      "test_name": "Submit Contact Form",
+      "endpoint": "contact",
+      "method": "POST",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_size": 199,
+      "description": "Test contact form submission",
+      "response_keys": [
+        "id",
+        "name",
+        "email",
+        "message",
+        "timestamp"
+      ]
+    },
+    {
+      "test_name": "Get Contact Submissions",
+      "endpoint": "admin/contacts",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_size": 370,
+      "description": "Fetch all contact form submissions",
+      "response_items": 2
+    },
+    {
+      "test_name": "Delete Contact Submission",
+      "endpoint": "admin/contacts/3d61fc8a-0e8f-4bd4-a957-53d57e366386",
+      "method": "DELETE",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_size": 53,
+      "description": "Delete contact submission: 3d61fc8a-0e8f-4bd4-a957-53d57e366386",
+      "response_keys": [
+        "message"
+      ]
+    },
+    {
+      "test_name": "Delete Invalid Contact",
+      "endpoint": "admin/contacts/invalid-id",
+      "method": "DELETE",
+      "expected_status": 404,
+      "actual_status": 404,
+      "success": true,
+      "response_size": 41,
+      "description": "Test error handling for non-existent contact",
+      "response_keys": [
+        "detail"
+      ]
+    }
+  ]
+}
