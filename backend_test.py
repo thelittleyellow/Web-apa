@@ -271,7 +271,8 @@ class MedicalPhysicsAPITester:
         if failed_tests:
             print(f"\n❌ Failed Tests ({len(failed_tests)}):")
             for test in failed_tests:
-                print(f"   • {test['test_name']}: {test.get('error', f'Status {test.get(\"actual_status\", \"Unknown\")}')} ")
+                error_msg = test.get('error', f"Status {test.get('actual_status', 'Unknown')}")
+                print(f"   • {test['test_name']}: {error_msg}")
         
         return self.tests_passed == self.tests_run
 
